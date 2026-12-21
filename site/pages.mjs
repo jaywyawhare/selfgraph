@@ -51,7 +51,7 @@ export function docPage({ page, groups, version, previous, next, escape, github 
     p ? `<a class="${label.toLowerCase()}" href="${root}${p.out}"><span>${label}</span><b>${label === "Next" ? "" : icon(d, 16)}${escape(p.title)}${label === "Next" ? icon(d, 16) : ""}</b></a>` : "<span></span>";
   const markdown = page.out.split("/").at(-1).replace(/\.html$/, ".md");
   return shell({
-    title: `${escape(page.title)} · SelfGraph`,
+    title: page.file === "index.md" ? "SelfGraph docs" : `${escape(page.title)} · SelfGraph`,
     description: escape(page.lead.slice(0, 180)),
     root,
     kind: "doc",
