@@ -48,7 +48,7 @@ export function docPage({ page, groups, version, previous, next, escape, github 
   const list = `<ol>${outline.map((h, i) => `<li class="l${i < top ? 2 : h.level}"><a href="#${h.id}">${escape(h.text)}</a></li>`).join("")}</ol>`;
   const contents = outline.length > 1 ? `<details class="contents"><summary>On this page</summary>${list}</details>` : "";
   const step = (p, label, d) =>
-    p ? `<a class="${label.toLowerCase()}" href="${root}${p.out}"><span>${label}</span><b>${label === "Next" ? "" : icon(d, 16)}${escape(p.title)}${label === "Next" ? icon(d, 16) : ""}</b></a>` : "<span></span>";
+    p ? `<a class="${label.toLowerCase()}" href="${root}${p.out}" aria-label="${label}: ${escape(p.title)}"><b>${label === "Next" ? "" : icon(d, 16)}${escape(p.title)}${label === "Next" ? icon(d, 16) : ""}</b></a>` : "<span></span>";
   const markdown = page.out.split("/").at(-1).replace(/\.html$/, ".md");
   return shell({
     title: page.file === "index.md" ? "SelfGraph docs" : `${escape(page.title)} · SelfGraph`,
